@@ -131,6 +131,7 @@ export default defineType({
       type: "string",
       group: "content",
       description: "Describe this media for screen readers and SEO",
+      hidden: ({ document }) => document?.mediaType === "text",
     },
     {
       name: "caption",
