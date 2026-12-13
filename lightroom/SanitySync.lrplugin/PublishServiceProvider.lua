@@ -96,7 +96,7 @@ function provider.sectionsForTopOfDialog(f, props)
         label '',
         f:static_text {
           title = 'The category is a slug and goes on new documents only. Images come from Lightroom; titles, captions, alt text, tags and locations are written in Sanity and pulled back here.',
-          width_in_chars = 50, height_in_lines = 3,
+          width_in_chars = 40, height_in_lines = 4,
         },
       },
       f:row { label '', f:static_text { title = bind 'tokenStatus', fill_horizontal = 1 } },
