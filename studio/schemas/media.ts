@@ -260,6 +260,24 @@ export default defineType({
       group: "metadata",
       description: "Auto-extracted from EXIF when available, or set manually for scans/renders",
     },
+    // Written by the Lightroom plugin (lightroom/SanitySync.lrplugin): which catalog photo
+    // this image comes from. Lightroom swaps the image when the photo is edited and reads the
+    // words written here back into the catalog. `removedAt` marks a photo hidden because it
+    // was taken out of its Lightroom collection.
+    {
+      name: "lightroom",
+      title: "Lightroom",
+      type: "object",
+      group: "metadata",
+      readOnly: true,
+      description: "Set by the Lightroom plugin. Edits to the image come from Lightroom; everything else is written here.",
+      hidden: ({ document }) => !document?.lightroom,
+      fields: [
+        { name: "photoId", title: "Photo ID", type: "string" },
+        { name: "fileName", title: "Original file", type: "string" },
+        { name: "removedAt", title: "Taken out of its collection", type: "string" },
+      ],
+    },
     {
       name: "date",
       title: "Date Created",
