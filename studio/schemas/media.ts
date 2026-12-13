@@ -104,6 +104,21 @@ export default defineType({
         document?.mediaType !== "video" || !(document?.video as { asset?: unknown } | undefined)?.asset,
       validation: (rule) => rule.integer().positive(),
     },
+    // Whether the uploaded `video` file has a soundtrack worth hearing: an
+    // audio stream that isn't digital silence. The site plays every file
+    // muted; when this is on, the lightbox offers a sound toggle. Populated by
+    // `backfill-video-dimensions.mjs` (ffprobe + volumedetect); left editable
+    // so a wrong probe can be corrected by hand.
+    {
+      name: "videoHasAudio",
+      title: "Video Has Sound",
+      type: "boolean",
+      group: "content",
+      description:
+        "Populated by the backfill script from the uploaded file. When on, the lightbox offers a sound toggle.",
+      hidden: ({ document }) =>
+        document?.mediaType !== "video" || !(document?.video as { asset?: unknown } | undefined)?.asset,
+    },
     {
       name: "videoUrl",
       title: "External Video URL",
