@@ -94,7 +94,7 @@ node upload-metadata.mjs
 
 ### `backfill-video-dimensions.mjs`
 
-Give self-hosted video docs their pixel dimensions. Sanity file assets carry no width/height (image assets do), so without these the frontend can't reserve the right box before `loadedmetadata`. Probes each published `media` doc's `video` asset with `ffprobe` (rotation-aware: a 90/270 rotate swaps width and height) and patches `videoWidth` / `videoHeight` only where missing or different. Never touches drafts or any other field. Needs `ffprobe` on `PATH` (or `FFPROBE=/path/to/ffprobe`).
+Give self-hosted video docs their pixel dimensions and say whether they have sound. Sanity file assets carry no width/height (image assets do) and nothing about audio, so without these the frontend can't reserve the right box before `loadedmetadata`, or know whether to offer a sound toggle. Probes each published `media` doc's `video` asset with `ffprobe` (rotation-aware: a 90/270 rotate swaps width and height), decodes its first audio stream if there is one (a peak at or under -60 dB counts as a silent track), and patches `videoWidth` / `videoHeight` / `videoHasAudio` only where missing or different. Never touches drafts or any other field. Needs `ffprobe` and `ffmpeg` on `PATH` (or `FFPROBE=` / `FFMPEG=` absolute paths).
 
 ```bash
 node backfill-video-dimensions.mjs           # dry run, prints a table
