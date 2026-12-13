@@ -101,6 +101,10 @@ node backfill-video-dimensions.mjs           # dry run, prints a table
 node backfill-video-dimensions.mjs --apply   # write
 ```
 
+## Lightroom plugin
+
+`lightroom/SanitySync.lrplugin` is a Lightroom Classic publish service for the `media` schema. Lightroom publishes and re-publishes the image; titles, alt text, captions, tags and locations are written in Sanity and pulled back into the catalog. It also links photos uploaded before it existed. See [lightroom/README.md](lightroom/README.md).
+
 ## Studio
 
 `studio/` is a Sanity Studio (React app) — schema definitions, custom structure, field actions, custom previews. Deployed to sanity.studio via `cd studio && sanity deploy`. Independent `package.json` — install separately:
