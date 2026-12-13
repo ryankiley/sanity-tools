@@ -63,7 +63,7 @@ printf 'add\tPortfolio\n/Volumes/Photos/2026/DSC01234.ARW\t\n' | node lightroom/
 [`Inbox.lua`](SanitySync.lrplugin/Inbox.lua) lists every command, including:
 
 - `flag` and `unflag`, for pick flags and regular collections;
-- `mark`, to queue photos for republishing;
+- `mark`, to queue photos for republishing, and `accept`, to take them out of that queue as they are;
 - `info`, to show what was pulled;
 - `forget`, to clear the plugin's fields.
 
@@ -77,5 +77,6 @@ printf 'add\tPortfolio\n/Volumes/Photos/2026/DSC01234.ARW\t\n' | node lightroom/
 
 - **Sanity edits don't flow back as uploads.** Change words in Sanity, not Lightroom: the next pull overwrites a title edited in Lightroom.
 - **Deleting a document in Studio doesn't unpublish the photo.** If the photo is edited and published again, the document comes back, hidden. Remove the photo from the collection instead.
+- **A Lightroom update can queue published photos for republishing.** When Lightroom moves a photo's develop settings to a new Camera Raw version, it marks the photo modified although nothing was edited, and the next publish uploads it again. Check `status` before a publish; `accept` clears the mark for photos you know are unchanged.
 - **Replaced images stay in Sanity.** Republishing leaves the old image asset in the dataset; nothing references it any more.
 - **One collection per photo.** A photo in two collections of the same service shares one document.
