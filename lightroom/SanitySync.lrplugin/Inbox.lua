@@ -108,23 +108,35 @@ function actions.remove(args, lines, catalog)
   return counted('remove', photos, missing)
 end
 
-function actions.mark(args, lines, catalog)
+-- Puts the photos named into "Modified Photos to Re-Publish", or takes them out of it.
+-- Lightroom puts a published photo there whenever it rewrites the photo's develop
+-- settings, including when an update moves them to a new Camera Raw version without any
+-- edit; `accept` clears that, so the next publish doesn't upload the photo again.
+local function setEdited(action, label, flag, args, lines, catalog)
   local collection = needCollection(args[1])
   local photos, missing = photosFrom(lines, catalog)
   local wanted = {}
   for _, p in ipairs(photos) do wanted[p.localIdentifier] = true end
-  local marked = 0
-  catalog:withWriteAccessDo('Sanity Sync: mark to republish', function()
+  local changed = 0
+  catalog:withWriteAccessDo('Sanity Sync: ' .. label, function()
     for _, published in ipairs(collection:getPublishedPhotos()) do
-      if wanted[published:getPhoto().localIdentifier] then
-        published:setEditedFlag(true)
-        marked = marked + 1
+      if wanted[published:getPhoto().localIdentifier] and published:getEditedFlag() ~= flag then
+        published:setEditedFlag(flag)
+        changed = changed + 1
       end
     end
   end, { timeout = 60 })
-  local out = counted('mark', photos, missing)
-  out[1] = out[1] .. '\tmarked=' .. marked
+  local out = counted(action, photos, missing)
+  out[1] = out[1] .. '\t' .. action .. 'ed=' .. changed
   return out
+end
+
+function actions.mark(args, lines, catalog)
+  return setEdited('mark', 'mark to republish', true, args, lines, catalog)
+end
+
+function actions.accept(args, lines, catalog)
+  return setEdited('accept', 'accept as published', false, args, lines, catalog)
 end
 
 function actions.publish(args)
