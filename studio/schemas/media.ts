@@ -65,6 +65,19 @@ export default defineType({
             : "Alt text required — on this field, the document's altText, or the asset itself.";
         }),
     },
+    // Read by the site (portfolio's fetchMedia): the image drawn inset on a
+    // plate of the quiet tone an SVG logo sits on, in the grid and the
+    // lightbox, rather than edge to edge. The file itself is left as it is.
+    {
+      name: "backplate",
+      title: "Backplate",
+      type: "boolean",
+      group: "content",
+      description:
+        "Show the image inset on a tone, as logos are. For screenshots, cutouts and other images that don't fill their own frame.",
+      hidden: ({ document }) => document?.mediaType !== "image",
+      initialValue: false,
+    },
     {
       name: "video",
       title: "Video File",
