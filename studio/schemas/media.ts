@@ -78,6 +78,21 @@ export default defineType({
       hidden: ({ document }) => document?.mediaType !== "image",
       initialValue: false,
     },
+    // Read by the site: the backplate's colour, in the grid and the lightbox,
+    // and the lightbox's background is mixed from it too. Left empty, the
+    // plate keeps the logos' tone and the background its picked colour.
+    {
+      name: "plateColor",
+      title: "Backplate colour",
+      type: "string",
+      group: "content",
+      description: "A hex colour, such as #326a33, for the plate and the lightbox behind it.",
+      hidden: ({ document }) => document?.mediaType !== "image" || document?.backplate !== true,
+      validation: (Rule) =>
+        Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: "hex colour" }).error(
+          "Use a six-digit hex colour, such as #326a33."
+        ),
+    },
     {
       name: "video",
       title: "Video File",
