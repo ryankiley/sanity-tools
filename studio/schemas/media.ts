@@ -78,19 +78,27 @@ export default defineType({
       hidden: ({ document }) => document?.mediaType !== "image",
       initialValue: false,
     },
-    // Read by the site: the backplate's colour, in the grid and the lightbox,
-    // and the lightbox's background is mixed from it too. Left empty, the
-    // plate keeps the logos' tone and the background its picked colour.
+    // Read by the site: the colour the lightbox's background is mixed from,
+    // in place of the one picked from the picture. On a backplated image it's
+    // the plate's colour too, in the grid and the lightbox. A video has no
+    // plate, so it's only the background; left empty, a video stays on the
+    // neutral gray (or its still's colour). Stored as plateColor, its first
+    // use, so the colours already set keep working.
     {
       name: "plateColor",
-      title: "Backplate colour",
+      title: "Color",
       type: "string",
       group: "content",
-      description: "A hex colour, such as #326a33, for the plate and the lightbox behind it.",
-      hidden: ({ document }) => document?.mediaType !== "image" || document?.backplate !== true,
+      description:
+        "A hex color, such as #326a33, for the lightbox behind this post, and for its backplate if it has one. Leave empty for a reel or anything with no one color.",
+      hidden: ({ document }) =>
+        !(
+          (document?.mediaType === "image" && document?.backplate === true) ||
+          document?.mediaType === "video"
+        ),
       validation: (Rule) =>
-        Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: "hex colour" }).error(
-          "Use a six-digit hex colour, such as #326a33."
+        Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: "hex color" }).error(
+          "Use a six-digit hex color, such as #326a33."
         ),
     },
     {
