@@ -86,7 +86,7 @@ export default defineType({
     // use, so the colours already set keep working.
     {
       name: "plateColor",
-      title: "Colour",
+      title: "Color",
       type: "string",
       group: "content",
       description:
