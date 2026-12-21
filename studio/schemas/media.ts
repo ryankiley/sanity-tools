@@ -90,15 +90,15 @@ export default defineType({
       type: "string",
       group: "content",
       description:
-        "A hex colour, such as #326a33, for the lightbox behind this post, and for its backplate if it has one. Leave empty for a reel or anything with no one colour.",
+        "A hex color, such as #326a33, for the lightbox behind this post, and for its backplate if it has one. Leave empty for a reel or anything with no one color.",
       hidden: ({ document }) =>
         !(
           (document?.mediaType === "image" && document?.backplate === true) ||
           document?.mediaType === "video"
         ),
       validation: (Rule) =>
-        Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: "hex colour" }).error(
-          "Use a six-digit hex colour, such as #326a33."
+        Rule.regex(/^#[0-9a-fA-F]{6}$/, { name: "hex color" }).error(
+          "Use a six-digit hex color, such as #326a33."
         ),
     },
     {
