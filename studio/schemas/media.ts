@@ -78,6 +78,22 @@ export default defineType({
       hidden: ({ document }) => document?.mediaType !== "image",
       initialValue: false,
     },
+    // Read by the site: further pictures on the same plate, several pages of
+    // one site, say. The site lays them out from their shapes (tall ones side
+    // by side, wide ones stacked) and rounds each, so upload plain,
+    // square-cornered pages. The post's alt text describes them all.
+    {
+      name: "moreImages",
+      title: "More Images",
+      type: "array",
+      group: "content",
+      of: [{ type: "image", options: { metadata: ["lqip"] } }],
+      description:
+        "Optional. These share the backplate with the first image, in any mix of shapes: tall pages sit side by side, wide ones stack. Use plain pages with square corners.",
+      hidden: ({ document }) =>
+        document?.mediaType !== "image" || (document?.backplate !== true && !document?.moreImages),
+      validation: (rule) => rule.max(3),
+    },
     // Read by the site: the colour the lightbox's background is mixed from,
     // in place of the one picked from the picture. On a backplated image it's
     // the plate's colour too, in the grid and the lightbox. A video has no
